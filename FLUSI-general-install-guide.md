@@ -47,6 +47,17 @@ Tell flusi where to find P3DFFT:
 
     export P3DFFT_ROOT=${HOME}/src/p3dfft/
 
+For gauss.l3m.univ-mrs.fr, the makeinc file for compiling p3dfft is
+
+    DFLAGS = -DFFTW -DESTIMATE -DSTRIDE1
+    CC = mpic
+    FF = mpif90 -c -I/home/mal/include -I/usr/lib/mpi/lib
+    FFLAGS = -O3 
+    AR = ar
+    ARFLAGS = -v -r -u
+    LDFLAGS= -O3 -L/usr/lib64/mpi/gcc/openmpi/lib64 -lfftw3 -lm 
+    INCL = -I/usr/lib/mpi/lib
+
 # Install HDF5
 Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
 As for FFTW, on many machines this can be installed from the official software repos. In this case, it is sufficient to tell Flusi where HDF5 lives:   
