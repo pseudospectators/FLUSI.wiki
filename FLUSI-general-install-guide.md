@@ -58,6 +58,31 @@ For gauss.l3m.univ-mrs.fr, the makeinc file for compiling p3dfft is
     LDFLAGS= -O3 -L/usr/lib64/mpi/gcc/openmpi/lib64 -lfftw3 -lm 
     INCL = -I/usr/lib/mpi/lib
 
+# Install P3DFFT 2.6.1 
+This guide is not yet complete or useful; flusi currently relies on the older version of P3DFFT. First, get the latest version:
+
+    cd ${HOME}/src
+    wget https://p3dfft.googlecode.com/files/p3dfft-dist.2.6.1.tar
+    tar xf p3dfft-2.6.1.tar
+    mv p3dfft-dist.2.6.1 p3dfft-2.6.1
+
+or
+
+    cd ${HOME}/src
+    svn checkout http://p3dfft.googlecode.com/svn/trunk/ p3dfft-2.6.1
+
+enter the directory and configure P3DFFT
+
+    cd ${HOME}/src/p3dfft-2.6.1
+    ./configure --prefix=${HOME}/src/p3dfft-2.6.1/ --enable-gnu --enable-fftw --with-fftw=${FFT_ROOT} --enable-estimate --enable-measure --enable-patient --enable-stride1 LDFLAGS="-lm"
+
+Other flags for configuring P3DFFT can be found here: https://code.google.com/p/p3dfft/wiki/Install
+
+    make
+    make install
+
+Note: it may happen that the first `make` does not succeed: it fails to compile the C examples. We don't need these, and the library is still build, so you can actually hit `make install`
+
 # Install HDF5
 Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
 As for FFTW, on many machines this can be installed from the official software repos. In this case, it is sufficient to tell Flusi where HDF5 lives:   
