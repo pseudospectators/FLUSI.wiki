@@ -78,7 +78,7 @@ enter the directory and configure P3DFFT
 
 Other flags for configuring P3DFFT can be found here: https://code.google.com/p/p3dfft/wiki/Install
 
-    make
+    make -j1
     make install
 
 Note: it may happen that the first `make` does not succeed: it fails to compile the C examples. We don't need these, and the library is still build, so you can actually hit `make install`
@@ -124,3 +124,5 @@ Before you compile flusi, you have to specify the compiler options. They are spe
     export FFLAGS="-O3 -xW -fpp -r8"
     # gfortran:
     export FFLAGS="-g"
+
+Note that the -g flag for gfortran adds debugging symbols; good for debugging, bad for code speed.
