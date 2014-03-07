@@ -1,5 +1,15 @@
 Let us collect cluster specific tips and tricks here to make live easier for eveybody
 
+# Turing
+
+Turing is a BlueGene/Q.  The job submission scripts are fairly complicated.
+
+p3dfft.2.3.2 is installed and loadable as a module.
+
+For p3dfft-dist.2.6.1, a patch must be applied, which is available in the extra_files branch.  The configuration line is
+
+        ./configure --prefix=${HOME}/src/p3dfft-2.6.1/ --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure  --enable-stride1 LDFLAGS="-lm"
+
 # Ada
 Ada is the hybrid cluster at IDRIS.
 Note on ada you do not directly have a `.bashrc` file   
