@@ -8,7 +8,9 @@ p3dfft.2.3.2 is installed and loadable as a module.
 
 For p3dfft-dist.2.6.1, a patch must be applied, which is available in the extra_files branch.  The configuration line is
 
-        ./configure --prefix=${HOME}/src/p3dfft-2.6.1/ --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure  --enable-stride1 LDFLAGS="-lm"
+        ./configure  --prefix=${HOME}/src/p3dfft-2.6.1/ --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT} --enable-measure --enable-stride1 LDFLAGS="-lm" FC=mpixlf90_r CC=mpixlc_r
+
+Note that this creates the libp3dfft.a file in the build directory, and it really should be in lib, so just symlink build to lib, and things will work.
 
 # Ada
 Ada is the hybrid cluster at IDRIS.
