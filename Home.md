@@ -12,4 +12,4 @@ can be found here:
 Options for debugging, optimization and so on for `ifort` and `gfortran` are collected here: [https://github.com/pseudospectators/FLUSI/wiki/Compiler-Options](https://github.com/pseudospectators/FLUSI/wiki/Compiler-Options)
 
 ## Viewing and understanding the output
-3D visualization is done by using [mpi2vis](https://github.com/pseudospectators/mpi2vis), which converts the metadata associated with the HDF output into a format which can be used by Paraview.  Output of the *.t files is done with either MatLab or the included Asymptote scripts.
+3D visualization is done by using [mpi2vis](https://github.com/pseudospectators/mpi2vis), which converts the metadata associated with the HDF output into a format which can be used by Paraview.  Output of the *.t files is done with either MatLab or the included Asymptote scripts, which are available in the postscripts branch.
