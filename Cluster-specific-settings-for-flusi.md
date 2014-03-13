@@ -45,11 +45,6 @@ Go to the P3DFFT directory and configure it:
         export MPICXX=mpixlcxx_r
         export FC=mpixlf90_r
 
-        export CPLUS_INCLUDE_PATH=$HOME/src/fftw-3.3.3/include:$CPLUS_INCLUDE_PATH
-        export LD_LIBRARY_PATH=$HOME/src/fftw-3.3.3/lib:$LD_LIBRARY_PATH
-        export FORTRAN_INCLUDE_PATH=$HOME/src/fftw-3.3.3/include:$FORTRAN_INCLUDE_PATH
-        export LIBRARY_PATH=$HOME/src/fftw-3.3.3/lib
-
         module load fftw/3.3.3
         export FFT_ROOT=/bglocal/cn/pub/FFTW/3.3.3
 
@@ -60,6 +55,7 @@ Go to the P3DFFT directory and configure it:
         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
 
         export FFLAGS="-O3"
+        export MAKEFLAGS='-j32'
         
 
 
