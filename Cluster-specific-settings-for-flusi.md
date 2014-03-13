@@ -21,7 +21,7 @@ Go to the P3DFFT directory and configure it:
 
   don't forget the include path:
 
-        export P3DFFT_ROOT="${HOME}/src/p3dfft"
+        export P3DFFT_ROOT="${HOME}/src/p3dfft-dist.2.6.1/"
 
 * **HDF5**: is preinstalled, so 
 
