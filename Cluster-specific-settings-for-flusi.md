@@ -16,24 +16,19 @@ Go to the P3DFFT directory and configure it:
         make install
         cd lib
         ln -s ../build/libp3dfft.a
-
- Currently, make will fail with errors (during C examples), but that is fine! Everything is okay if you have the file `build/libp3dfft.a`.
-
- don't forget the include path:
-
         export P3DFFT_ROOT="${HOME}/src/p3dfft-dist.2.6.1/"
 
-
+ Currently, make will fail with errors (during C examples), but that is fine! Everything is okay if you have the file `build/libp3dfft.a`.
+        
 * **HDF5**: is preinstalled, so 
 
         module load hdf5/mpi/1.8.9   
         export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
-
- It is necessary to include the HDF lib directory in the
- LD_LIBRARY_PATH in order to avoid run-time errors for missing objects:
- 
         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
 
+ It is necessary to include the HDF lib directory in the
+ LD_LIBRARY_PATH in order to avoid run-time errors for missing objects (that's the last command)
+ 
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
        
         export CC=mpixlc_r
