@@ -2,13 +2,6 @@ Let us collect cluster specific tips and tricks here to make live easier for eve
 
 # Turing
 
-For p3dfft-dist.2.6.1, a patch must be applied, which is available in the extra_files branch.  The configuration line is
-
-
-
-Note that this creates the libp3dfft.a file in the build directory, and it really should be in lib, so just symlink build to lib, and things will work.
-
-
 * **FFTW**: preinstalled, load it:
 
         module load fftw/3.3.3
@@ -17,18 +10,23 @@ Note that this creates the libp3dfft.a file in the build directory, and it reall
 * **P3DFFT**: FLUSI now relies on the version 2.6.1 of p3dfft. You can find it in the extra-files branch, get it with `git checkout extra_files`. Now you have *p3dfft-dist.2.6.1.tar* and *p3dfft-dist.2.6.1.patch* in your directory. Copy both to `${HOME}/src`, extract it `tar xf p3dfft-dist.2.6.1.tar`
 Go to the P3DFFT directory and configure it:
 
-        ./configure  --prefix=${HOME}/src/p3dfft-dist.2.6.1/ --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT} --enable-measure --enable-stride1 LDFLAGS="-lm" FC=mpixlf90_r CC=mpixlc_r        
+        ./configure  --prefix=${HOME}/src/p3dfft-dist.2.6.1/ --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT} --enable-measure --enable-stride1 LDFLAGS="-lm" FC=mpixlf90_r CC=mpixlc_r 
+        unset MAKEFLAGS
+        make
+        make install
+        cd lib
+        ln -s ../build/libp3dfft.a
 
-  don't forget the include path:
+ Currently, make will fail with errors (during C examples), but that is fine! Everything is okay if you have the file `build/libp3dfft.a`.
+
+ don't forget the include path:
 
         export P3DFFT_ROOT="${HOME}/src/p3dfft-dist.2.6.1/"
+
 
 * **HDF5**: is preinstalled, so 
 
         module load hdf5/mpi/1.8.9   
-
- then set the path   
-
         export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
 
  It is necessary to include the HDF lib directory in the
@@ -42,15 +40,27 @@ Go to the P3DFFT directory and configure it:
 
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
        
-        export mpif90=ifort
-        export FC=mpiifort
-        export FFT_ROOT="${HOME}/src/fftw-3.3.3"
-        export P3DFFT_ROOT="${HOME}/src/p3dfft"
-        module load hdf5/mpi/1.8.9   
-        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
-        export FFLAGS="-O3"
+        export CC=mpixlc_r
+        export CXX=mpixlcxx_r
+        export MPICXX=mpixlcxx_r
+        export FC=mpixlf90_r
+
+        export CPLUS_INCLUDE_PATH=$HOME/src/fftw-3.3.3/include:$CPLUS_INCLUDE_PATH
+        export LD_LIBRARY_PATH=$HOME/src/fftw-3.3.3/lib:$LD_LIBRARY_PATH
+        export FORTRAN_INCLUDE_PATH=$HOME/src/fftw-3.3.3/include:$FORTRAN_INCLUDE_PATH
+        export LIBRARY_PATH=$HOME/src/fftw-3.3.3/lib
+
+        module load fftw/3.3.3
+        export FFT_ROOT=/bglocal/cn/pub/FFTW/3.3.3
+
+        export P3DFFT_ROOT="${HOME}/src/p3dfft-dist.2.6.1/"
+
+        module load hdf5/mpi/1.8.9
+        export HDF_ROOT=/bglocal/cn/pub/HDF5/1.8.9/par
         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
 
+        export FFLAGS="-O3"
+        
 
 
 # Ada
