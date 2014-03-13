@@ -34,10 +34,6 @@ Go to the P3DFFT directory and configure it:
  
         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
 
-* **FLUSI**: set compiler flags:
-
-        export FFLAGS="-O3"
-
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
        
         export CC=mpixlc_r
@@ -54,7 +50,7 @@ Go to the P3DFFT directory and configure it:
         export HDF_ROOT=/bglocal/cn/pub/HDF5/1.8.9/par
         export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
 
-        export FFLAGS="-O3"
+        export FFLAGS="-O5"
         export MAKEFLAGS='-j32'
         
 
