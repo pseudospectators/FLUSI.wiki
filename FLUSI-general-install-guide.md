@@ -63,7 +63,7 @@ This guide is not yet complete or useful; flusi currently relies on the older ve
 
     cd ${HOME}/src
     wget https://p3dfft.googlecode.com/files/p3dfft-dist.2.6.1.tar
-    tar xf p3dfft-2.6.1.tar
+    tar xf p3dfft-dist.2.6.1.tar
     mv p3dfft-dist.2.6.1 p3dfft-2.6.1
 
 or
