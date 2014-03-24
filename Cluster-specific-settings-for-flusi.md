@@ -191,6 +191,10 @@ Before doing anything, load ifort compiler + MPI environment:
 
         export FFLAGS="-O3"
 
+* **Use ssh with git**:
+
+        git remote set-url origin git@github.com:pseudospectators/FLUSI.git
+
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
 
         module load intel/12.1 mpich2/intel/1.4.1       
@@ -198,6 +202,7 @@ Before doing anything, load ifort compiler + MPI environment:
         export P3DFFT_ROOT="${HOME}/src/p3dfft"
         export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/" 
         export FFLAGS="-O3"
+
 
 ### Job-file
 a sample OAR job file for the OARSUB system running on the mesocentre:
