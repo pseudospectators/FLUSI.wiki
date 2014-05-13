@@ -1,5 +1,8 @@
 Welcome to the FLUSI/MHD wiki!
 
+**FLUSI  
+discreet and discrete**
+
 ## Install guide
 The first thing to do is to install the code and its dependencies. Please follow the install guide. For M2P2 users, we have also cluster specific how-to's.
 [https://github.com/pseudospectators/FLUSI/wiki/FLUSI-general-install-guide](https://github.com/pseudospectators/FLUSI/wiki/FLUSI-general-install-guide)
