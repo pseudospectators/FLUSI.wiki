@@ -21,45 +21,8 @@ Tell flusi where to find FFTW:
     # you might want to add this to your .bashrc:
     echo "export FFT_ROOT=$HOME/src/fftw-3.3.3" >> $HOME/.bashrc
 
-# Install P3DFFT
-Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
-Please jump to the last point (install flusi) and clone the repository. It contains the file `p3dfft.2.3.2_fixed.tar.gz`. Extract it to `$HOME/src/p3dfft`
-
-    cd $HOME/src/p3dfft/build
-
-edit the file makeinc:
-
-    DFLAGS = -DFFTW -DESTIMATE -DSTRIDE1
-    CC = mpiicc
-    FF = mpif90 -c
-    FFLAGS = -O3
-    AR = ar
-    ARFLAGS = -v -r -u
-    LDFLAGS= -O3 -L${HOME}/src/fftw/lib -lfftw3 -lm
-    INCL = -I${HOME}/src/fftw/include
-
-Then just make:
-
-    make clean
-    make
-
-Tell flusi where to find P3DFFT:
-
-    export P3DFFT_ROOT=${HOME}/src/p3dfft/
-
-For gauss.l3m.univ-mrs.fr, the makeinc file for compiling p3dfft is
-
-    DFLAGS = -DFFTW -DESTIMATE -DSTRIDE1
-    CC = mpic
-    FF = mpif90 -c -I/home/mal/include -I/usr/lib/mpi/lib
-    FFLAGS = -O3 
-    AR = ar
-    ARFLAGS = -v -r -u
-    LDFLAGS= -O3 -L/usr/lib64/mpi/gcc/openmpi/lib64 -lfftw3 -lm 
-    INCL = -I/usr/lib/mpi/lib
-
 # Install P3DFFT 2.6.1 
-This guide is not yet complete or useful; flusi currently relies on the older version of P3DFFT. First, get the latest version:
+Since 2014, FLUSI/MHD rely on the newest version of P3DFFT, which allows "true" 2D simulations by setting nx=1. To install it:
 
     cd ${HOME}/src
     wget https://p3dfft.googlecode.com/files/p3dfft-dist.2.6.1.tar
