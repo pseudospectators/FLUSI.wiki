@@ -59,12 +59,13 @@ If HDF5 is properly installed, your compiler already knows where to find it (thi
 This is, of course, only an example (from the mesocentre). As for FFTW, you might want to install HDF in your home directory:   
 
     cd $HOME/src/hdf5
-    wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.11.tar.gz
-    tar vxzf hdf5-1.8.11.tar.gz
-    CC=mpiicc FC=mpif90 ./configure --prefix=$HOME/src/hdf5 --enable-fortran --enable-parallel
+    wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.13.tar.bz2
+    tar vxjf hdf5-1.8.13.tar.bz2
+    CC=mpicc FC=mpif90 ./configure --prefix=$HOME/src/hdf5-1.8.13 --enable-fortran --enable-parallel
     make
     make install
-    export HDF_ROOT=$HOME/src/hdf5
+    export HDF_ROOT=$HOME/src/hdf5-1.8.13
+    echo "export HDF_ROOT=$HOME/src/hdf5-1.8.13" >> $HOME/.bashrc
 
 
 # Install FLUSI
