@@ -195,6 +195,10 @@ Before doing anything, load ifort compiler + MPI environment:
 
         git remote set-url origin git@github.com:pseudospectators/FLUSI.git
 
+* **Use LAPACK**:
+
+        Do Nothing! Just leave line 85 of makefile ("LDFLAGS += -llapack") as it is
+
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
 
         module load intel/12.1 mpich2/intel/1.4.1       
