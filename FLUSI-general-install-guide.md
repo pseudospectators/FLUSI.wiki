@@ -82,7 +82,7 @@ To sum up, you have to have specified the following environment variables:
 This is valid of course only for this guide. If you use preinstalled HDF5 or FFTW, the variables are different.
 
 
-### Install LAPACK
+# Install LAPACK
 Since 17 jul 2014, compiling flusi requires the LAPACK library (it is used in the solid model). On desktop machines, it can easily be installed with your package management system. On the clusters, it is preinstalled.
 
     module load lapack
