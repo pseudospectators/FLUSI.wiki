@@ -183,6 +183,13 @@ Before doing anything, load ifort compiler + MPI environment:
 
         export P3DFFT_ROOT="${HOME}/src/p3dfft"
 
+  To install *p3dfft-2.6.1*, follow the instructions for Turing. By default, it is compiled with MPICH2. When compiling with OpenMPI, before configuring, type
+
+        grep -n 'lmpichf90' configure.ac
+        grep -n 'lmpichf90' configure
+
+and then modify these two files to remove all instances of -lmpichf90.
+
 * **HDF5**: is preinstalled, just type 
         
         export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/"  
