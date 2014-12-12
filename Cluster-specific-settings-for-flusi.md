@@ -188,7 +188,7 @@ Before doing anything, load ifort compiler + MPI environment:
         grep -n 'lmpichf90' configure.ac
         grep -n 'lmpichf90' configure
 
-and then modify these two files to remove all instances of -lmpichf90.
+  and then modify these two files to remove all instances of -lmpichf90.
 
 * **HDF5**: is preinstalled, just type 
         
