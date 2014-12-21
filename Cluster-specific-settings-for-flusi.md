@@ -280,7 +280,7 @@ a sample OAR job file for the OARSUB system running on the mesocentre:
 
 ### Unit tests
 
-  When OPENMPI is used, the tests should be submitted using OAR. Here is a sample script (note that it must be executable):
+  When OPENMPI is used, the tests should be submitted using OAR. Unit test directory /test and executable files flusi and mhd should be copied to /scratch disk space. Here is a sample OAR script (note that it must be executable):
 
     #!/bin/bash
     #OAR -n unit_test
