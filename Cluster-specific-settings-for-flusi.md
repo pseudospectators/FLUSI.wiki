@@ -208,15 +208,28 @@ Before doing anything, load ifort compiler + MPI environment:
 
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
 
+  For use with MPICH
+
         module load intel/12.1 mpich2/intel/1.4.1       
         export FFT_ROOT="${HOME}/src/fftw-3.3.3"
         export P3DFFT_ROOT="${HOME}/src/p3dfft"
         export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/" 
         export FFLAGS="-O3"
 
+  For use with OPENMPI
+
+        module load intel/13.1.2 openmpi/intel/1.6.3 hdf5/intel/1.8.8
+        export FFT_ROOT="${HOME}/src/fftw-3.3.3"
+        export P3DFFT_ROOT="${HOME}/src/p3dfft-2.6.1-openmpi"
+        export HDF_ROOT="/softs/cemracs/selalib/intel"
+        export FFLAGS="-O3"
+        export PATH="${PATH}:/home/dkolom/mpi2vis"
+
 
 ### Job-file
 a sample OAR job file for the OARSUB system running on the mesocentre:
+
+  For use with MPICH
 
     #!/bin/bash
     #OAR -n FLUSI_A
@@ -234,6 +247,61 @@ a sample OAR job file for the OARSUB system running on the mesocentre:
     
     #------------------------------------
     # run: oarsub -S ./job.oar
+    # note job.oar must be executable
+    #------------------------------------
+
+  For use with OPENMPI
+
+    #!/bin/bash
+    #OAR -n FLUSI_A
+    #OAR -p cluster
+    #OAR -q medium
+    ##OAR -l core=32, walltime=48:00:00
+    #OAR -l nodes=1, walltime=48:00:00
+    #OAR -O FLUSI.%jobid%.output
+    #OAR -E FLUSI.%jobid%.ERROR
+    #OAR --project 14b028
+    module load intel/13.1.2 hdf5/intel/1.8.8 openmpi/intel/1.6.3
+    echo running
+    ulimit -s unlimited
+
+    CPUS=$(wc -l ${OAR_NODEFILE} | awk '{print $1}')
+    echo ${CPUS}
+    #mpirun -n "${CPUS}" -machinefile "${OAR_NODEFILE}" --bind-to-core -bysocket ./exeflusi.sh
+    #mpirun -n "${CPUS}" -machinefile "${OAR_NODEFILE}" --bind-to-core -bynode ./exeflusi.sh
+    mpirun -n "${CPUS}" -machinefile "${OAR_NODEFILE}" --bind-to-core ./exeflusi.sh
+
+    #------------------------------------
+    # run: oarsub -S ./batch.oar
+    # note job.oar must be executable
+    #------------------------------------
+
+  Note that the project name changes every year. Read more about options -bysocket and -bynode on the Mesocentre website.
+
+### Unit tests
+
+  When OPENMPI is used, the tests should be submitted using OAR. Here is a sample script (note that it must be executable):
+
+    #!/bin/bash
+    #OAR -n unit_test
+    #OAR -p cluster
+    #OAR -l nodes=1, walltime=10:00:00
+    #OAR -O FLUSI.%jobid%.output
+    #OAR -E FLUSI.%jobid%.ERROR
+    #OAR --project 14b028
+    #cat $OAR_NODEFILE
+    module load intel/13.1.2 hdf5/intel/1.8.8 openmpi/intel/1.6.3
+    echo running
+    ulimit -s unlimited
+
+    export nprocs=4
+    export mpi_command="mpirun -n ${nprocs} -machinefile "${OAR_NODEFILE}" "
+    export mpi_serial="mpirun -n 1 -machinefile "${OAR_NODEFILE}" "
+
+    ./unittest.sh
+
+    #------------------------------------
+    # run: oarsub -S ./batch.oar
     # note job.oar must be executable
     #------------------------------------
 
