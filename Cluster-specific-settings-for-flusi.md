@@ -275,6 +275,13 @@ a sample OAR job file for the OARSUB system running on the mesocentre:
     # run: oarsub -S ./batch.oar
     # note job.oar must be executable
     #------------------------------------
+  
+  The content of exeflusi.sh is:
+
+    #!/bin/bash
+    ulimit -s unlimited
+    ./flusi PARAMS.ini
+
 
   Note that the project name changes every year. Read more about options -bysocket and -bynode on the Mesocentre website.
 
