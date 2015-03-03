@@ -2,7 +2,9 @@
 
 ## List of modules
 You have to load the following modules
-     
+
+    1) intel/13.1.2          2) intel/13.0            3) openmpi/intel/1.6.3
+    4) intel/12.1            5) openmpi/intel/1.4.5   6) hdf5/intel/1.8.8
 
 ## Install FFTW
 This turned out to be fairly simple. Just install
@@ -39,7 +41,7 @@ Please add then to your basrc the location of p3dfft:
     export P3DFFT_ROOT="${HOME}/src/p3dfft-dist.2.7.1-openmpi"
 
 
-## Install hdf5
+## Install HDF5
 I did not manage to use any of the preinstalled hdf5 versions, so I had to install my own.
 
     wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.gz
@@ -49,4 +51,6 @@ I did not manage to use any of the preinstalled hdf5 versions, so I had to insta
     make
     make install
 
+Please add then to your basrc the location of HDF5:
 
+    export HDF_ROOT="$HOME/src/hdf5-1.8.14"
