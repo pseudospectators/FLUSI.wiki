@@ -3,8 +3,7 @@
 ## List of modules
 You have to load the following modules
 
-    1) intel/13.1.2          2) intel/13.0            3) openmpi/intel/1.6.3
-    4) intel/12.1            5) openmpi/intel/1.4.5   6) hdf5/intel/1.8.8
+    1) intel/13.1.2          2) openmpi/intel/1.6.3   3) intel/13.0
 
 ## Install FFTW
 This turned out to be fairly simple. Just install
@@ -19,7 +18,7 @@ for p3dfft to compile with openMPI, you have to manually edit the following file
 
     nano ./configure    ---> uncomment line 2479
     nano ./configure.ac ---> uncomment line 40
-    nano ./configure.ac ---> replace -lmpichf90 by -lmpi
+    nano ./configure.ac ---> line 78: replace "-lmpichf90" by "-lmpi"
 
 then you can compile and install it:
 
@@ -48,7 +47,8 @@ I did not manage to use any of the preinstalled hdf5 versions, so I had to insta
     tar xzf hdf5-1.8.14.tar.gz 
     cd hdf5-1.8.14/
     CC=mpicc FC=mpif90 ./configure --prefix=$HOME/src/hdf5-1.8.14 --enable-fortran --enable-parallel
-    make
+    make clean 
+    make -j12
     make install
 
 Please add then to your basrc the location of HDF5:
