@@ -4,9 +4,13 @@
 You have to load the following modules
 
     1) intel/13.1.2          2) openmpi/intel/1.6.3   3) intel/13.0
+    1) intel/13.1.2                     2) openmpi/intel/1.8.3-for-13.1.2
 
 ## Install FFTW
 This turned out to be fairly simple. Just install
+
+    ./configure --prefix=$HOME/src/fftw-3.3.3 --enable-sse2 --enable-openmp  --enable-mpi
+    make clean ; make -j12 ; make install
 
 ## Install P3DFFT
 Second step is installing p3dfft in version 2.7.1
