@@ -1,5 +1,9 @@
 # Install FLUSI on Mesocentre
 
+## List of modules
+You have to load the following modules
+     
+
 ## Install FFTW
 This turned out to be fairly simple. Just install
 
@@ -33,3 +37,16 @@ On success, you should find in the directory `${HOME}/src/p3dfft-dist.2.7.1-open
 Please add then to your basrc the location of p3dfft:
 
     export P3DFFT_ROOT="${HOME}/src/p3dfft-dist.2.7.1-openmpi"
+
+
+## Install hdf5
+I did not manage to use any of the preinstalled hdf5 versions, so I had to install my own.
+
+    wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.14.tar.gz
+    tar xzf hdf5-1.8.14.tar.gz 
+    cd hdf5-1.8.14/
+    CC=mpicc FC=mpif90 ./configure --prefix=$HOME/src/hdf5-1.8.14 --enable-fortran --enable-parallel
+    make
+    make install
+
+
