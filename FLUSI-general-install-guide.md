@@ -21,6 +21,8 @@ Tell flusi where to find FFTW:
     # you might want to add this to your .bashrc:
     echo "export FFT_ROOT=$HOME/src/fftw-3.3.3" >> $HOME/.bashrc
 
+Note: on some newer machines, depending on the configuration, the compiler builds the library in `$FFT_ROOT/lib64` and not in `$FFT_ROOT/lib`. In that case, please make a softlink `ln -s lib64/ lib/`
+
 # Install P3DFFT 2.6.1 
 Since 2014, FLUSI/MHD rely on the newest version of P3DFFT, which allows "true" 2D simulations by setting nx=1. To install it:
 
