@@ -79,7 +79,7 @@ To sum up, you have to have specified the following environment variables:
 
     export FFT_ROOT="${HOME}/src/fftw/"
     export HDF_ROOT="${HOME}/src/hdf5"
-    export P3DFFT_ROOT="${HOME}/src/p3dfft"
+    export P3DFFT_ROOT="${HOME}/src/p3dfft-2.6.1"
 
 This is valid of course only for this guide. If you use preinstalled HDF5 or FFTW, the variables are different.
 
