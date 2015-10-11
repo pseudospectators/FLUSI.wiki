@@ -1,0 +1,1 @@
+the flag -lmpichf90 is hard coded somewhere
