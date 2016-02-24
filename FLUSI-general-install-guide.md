@@ -46,7 +46,13 @@ Other flags for configuring P3DFFT can be found here: https://code.google.com/p/
     make -j1
     make install
 
-Note: it may happen that the first `make` does not succeed: it fails to compile the C examples. We don't need these, and the library is still build, so you can actually hit `make install`
+Note: it may happen that the first `make` does not succeed: it fails to compile the C examples. We don't need these, and the library is still build, so you can actually hit `make install`   
+
+Note: in some cases, p3dfft will be installed using a `lib64/` directory. If that happens, just create a link to it using `ln -s lib64/ lib`
+
+You need to have the following files:  
+`include/p3dfft.mod`   
+`lib/libp3dfft.a`
 
 # Install HDF5
 Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
