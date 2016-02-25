@@ -12,6 +12,7 @@ Note on many machines, FFTW is already installed, but you still have to worry ab
     wget http://www.fftw.org/fftw-3.3.3.tar.gz  
     tar vxzf fftw-3.3.3.tar.gz  
     ./configure --prefix=$HOME/src/fftw-3.3.3 --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
+    make clean
     make
     make install
 
@@ -43,6 +44,7 @@ enter the directory and configure P3DFFT
 
 Other flags for configuring P3DFFT can be found here: https://code.google.com/p/p3dfft/wiki/Install
 
+    make clean
     make -j1
     make install
 
