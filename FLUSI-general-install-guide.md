@@ -42,7 +42,7 @@ enter the directory and configure P3DFFT
     cd ${HOME}/src/p3dfft-2.6.1
     ./configure --prefix=${HOME}/src/p3dfft-2.6.1/ --enable-gnu --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure --enable-stride1 LDFLAGS="-lm"
 
-Other flags for configuring P3DFFT can be found here: https://code.google.com/p/p3dfft/wiki/Install
+Other flags for configuring P3DFFT can be found here: https://github.com/sdsc/p3dfft/wiki/Install
 
     make clean
     make -j1
