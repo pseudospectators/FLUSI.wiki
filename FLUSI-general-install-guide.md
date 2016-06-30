@@ -11,14 +11,14 @@ Note on many machines, FFTW is already installed, but you still have to worry ab
     cd src
     wget http://www.fftw.org/fftw-3.3.3.tar.gz  
     tar vxzf fftw-3.3.3.tar.gz  
-    ./configure --prefix=$HOME/src/fftw-3.3.3 --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
+    ./configure --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
     make clean
     make
     make install
 
 Tell flusi where to find FFTW:
 
-    export FFT_ROOT=$HOME/src/fftw-3.3.3
+    export FFT_ROOT=$PWD
     # you might want to add this to your .bashrc:
     echo "export FFT_ROOT=$HOME/src/fftw-3.3.3" >> $HOME/.bashrc
 
@@ -40,7 +40,7 @@ or
 enter the directory and configure P3DFFT
 
     cd ${HOME}/src/p3dfft-2.6.1
-    ./configure --prefix=${HOME}/src/p3dfft-2.6.1/ --enable-gnu --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure --enable-stride1 LDFLAGS="-lm"
+    ./configure --prefix=$PWD --enable-gnu --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure --enable-stride1 LDFLAGS="-lm"
 
 Other flags for configuring P3DFFT can be found here: https://github.com/sdsc/p3dfft/wiki/Install
 
