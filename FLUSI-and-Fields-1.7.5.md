@@ -4,6 +4,13 @@ This guide collects notes on the combination of FluSI and Fields 1.7.5, which is
 
 ## Notes on installation
 
+- in the source code, we commented out references to JMFFT (which seems to be for cray machines)
+- also seconds (in one of the `clock.F` file)
+- we installed fftw-3.1 from the source folder contained in the archive  
+`./configure --prefix='/home/engels/Documents/Research/Fields/Field.1.7.5/Sources/Field_includes/fftw' --enable-float`  
+`make clean ; make ; make install`
+- The makefile added the `-lfft3` but we had to change this for `-lfftw3f` since this is what is in `-LSources/Field_includes/fftw/lib/`
+
 ## Notes on usage
 
 ### Convert FluSI's hdf files to a Fields-readable binary file
