@@ -10,6 +10,7 @@ This guide collects notes on the combination of FluSI and Fields 1.7.5, which is
 `./configure --prefix='/home/engels/Documents/Research/Fields/Field.1.7.5/Sources/Field_includes/fftw' --enable-float`  
 `make clean ; make ; make install`
 - The makefile added the `-lfft3` but we had to change this for `-lfftw3f` since this is what is in `-LSources/Field_includes/fftw/lib/`
+- Fields cannot be build with `-fimplicit-none` as some routines really do use implicit variable declaration
 
 ## Notes on usage
 
