@@ -1,0 +1,42 @@
+# FluSI and Fields 1.7.5
+
+This guide collects notes on the combination of FluSI and Fields 1.7.5, which is a wavelet and Fourier postprocessing tool for a wide range of applications, such as coherent vortex extraction and the like
+
+## Notes on installation
+
+## Notes on usage
+
+### Convert FluSI's hdf files to a Fields-readable binary file
+Unfortunately, fields does not support HDF5 files (though the 'file' menu states otherwise). We have to create a binary file using flusi in postprocesding mode:
+
+     ./flusi --postprocess --hdf2bin ux_006000.h5 vel.1 
+     ./flusi -p --hdf2bin ux_006000.h5 vel.1 
+
+This converts the file `ux_006000.h5` to `vel.1`. note this tool is serial (no mpi-parallelism).
+
+**Note:** using code version around `25/11/2016`, or commit `d59feea04471dae2ddc19f3a44fcfc17c3ed4efb` the hdf2bin currently writes like this:
+
+     write (12) (((field_out (ix,iy,iz), ix=0, nx-1), iy=0, ny-1), iz=0, nz-1)
+
+So the correct setting in FIELDS is `X-FAST` and `LITTLE-ENDIAN`
+
+### Start fields
+start fields using
+
+    ./field.exe -X1024 -Y1024 -Z512
+
+specifying the size of the arrays
+
+### Read the files to FIELDS
+you can read such a file using
+
+    f l f "vel" q 
+
+commands. The program reads vel.1, vel.2 vel.3 
+
+### Check if the input is correct
+
+
+using ./flusi  -p --field-analysis vorx_000050.h5 vory_000050.h5 vorz_000050.h5 outfile.data
+(which point to vor.1 vor.2 vor.3) we checked that mean energy is 1642.32300 which is what fields returns as well
+-> correctly read
