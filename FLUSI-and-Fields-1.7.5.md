@@ -52,19 +52,19 @@ using ./flusi  -p --field-analysis vorx_000050.h5 vory_000050.h5 vorz_000050.h5 
 ### Use FIELDS to extract a certain scale
 
 
-! 
+!     
 
-! im hauptmenue wird hier die filterung (bandpass) im wavelet raum angewendet
-! zuerst lowpass
-F
-r
-w
-5		! alles <= J=5 gelöscht
-a
-! jetzt highpass
-r
-W	
-6		! alle > J=6 gelöscht. es verbleibt skala 6
-a
-! raus ins hauptmenu
-q
+! im hauptmenue wird hier die filterung (bandpass) im wavelet raum angewendet    
+! zuerst lowpass    
+F    
+r    
+w    
+5		! alles <= J=5 gelöscht    
+a    
+! jetzt highpass    
+r    
+W	    
+6		! alle > J=6 gelöscht. es verbleibt skala 6    
+a    
+! raus ins hauptmenu    
+q    
