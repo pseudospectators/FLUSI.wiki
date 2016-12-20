@@ -51,6 +51,7 @@ using ./flusi  -p --field-analysis vorx_000050.h5 vory_000050.h5 vorz_000050.h5 
 
 ### Use FIELDS to extract a certain scale
 
+In my case, I want to compute 
 
 !     
 
