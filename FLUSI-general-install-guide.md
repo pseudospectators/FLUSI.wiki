@@ -71,7 +71,7 @@ This is, of course, only an example (from the mesocentre). As for FFTW, you migh
     cd $HOME/src/hdf5
     wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.13.tar.bz2
     tar vxjf hdf5-1.8.13.tar.bz2
-    CC=mpicc FC=mpif90 ./configure --prefix=$HOME/src/hdf5-1.8.13 --enable-fortran --enable-parallel
+    ./configure --prefix=$PWD --enable-fortran --enable-parallel
     make
     make install
     export HDF_ROOT=$HOME/src/hdf5-1.8.13
