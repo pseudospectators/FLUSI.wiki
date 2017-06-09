@@ -11,7 +11,7 @@ Note on many machines, FFTW is already installed, but you still have to worry ab
     cd src
     wget http://www.fftw.org/fftw-3.3.3.tar.gz  
     tar vxzf fftw-3.3.3.tar.gz  
-    ./configure --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
+    ./configure --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi
     make clean
     make
     make install
@@ -35,7 +35,7 @@ Since 2014, FLUSI/MHD rely on the newest version of P3DFFT, which allows "true" 
 or
 
     cd ${HOME}/src
-    svn checkout http://p3dfft.googlecode.com/svn/trunk/ p3dfft-2.6.1
+    git clone https://github.com/sdsc/p3dfft.git
 
 enter the directory and configure P3DFFT
 
