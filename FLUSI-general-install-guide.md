@@ -6,6 +6,8 @@ Please note you need the following tools installed:
 * git
 * mpi (e.g. mpich)
 * gfortran or ifort
+* lapack (.e.g on ubuntu: liblapack-dev)
+* zlib (eg on ubuntu: zlib1g-dev)
 
 # Install FFTW
 FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actually only a wrapper for FFTW.
