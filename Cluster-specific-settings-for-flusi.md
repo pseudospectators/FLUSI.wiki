@@ -22,9 +22,9 @@ Go to the P3DFFT directory and configure it:
         
 * **HDF5**: is preinstalled, so 
 
-        module load hdf5/mpi/1.8.9   
-        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
-        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
+        module load hdf5/mpi/1.8.14   
+        export HDF_ROOT=/smplocal/pub/HDF5/1.8.14/par/  
+        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.14/par/lib
 
  It is necessary to include the HDF lib directory in the
  LD_LIBRARY_PATH in order to avoid run-time errors for missing objects (that's the last command)
