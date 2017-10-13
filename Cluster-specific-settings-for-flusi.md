@@ -10,7 +10,7 @@ Let us collect cluster specific tips and tricks here to make live easier for eve
 * **P3DFFT**: FLUSI now relies on the version 2.6.1 of p3dfft. You can find it in the extra-files branch, get it with `git checkout extra_files`. Now you have *p3dfft-dist.2.6.1.tar* and *p3dfft-dist.2.6.1.patch* in your directory. Copy both to `${HOME}/src`, extract it `tar xf p3dfft-dist.2.6.1.tar`
 Go to the P3DFFT directory and configure it:
 
-        ./configure  --prefix=${HOME}/src/p3dfft-dist.2.6.1/ --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT} --enable-measure --enable-stride1 LDFLAGS="-lm" FC=mpixlf90_r CC=mpixlc_r 
+        ./configure  --prefix=${PWD} --enable-ibm --enable-fftw --with-fftw=${FFT_ROOT} --enable-measure --enable-stride1 LDFLAGS="-lm" FC=mpixlf90_r CC=mpixlc_r 
         unset MAKEFLAGS
         make
         make install
