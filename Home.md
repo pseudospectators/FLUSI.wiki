@@ -9,10 +9,10 @@ The first thing to do is to install the code and its dependencies. Please follow
 
 ## Unit tests
 FLUSI/MHD offer unit tests, e.g a collection of predefined parameter files with known output values.  After installing and compiling the code, you can go into the tests/ folder, unpack the necessary files (tar -xzf tests_data.tar.gz), and execute ./unittest.sh.
-This script calls individual unit-testing scripts, and tells you if everything seems to be okay. The output messages are dumped in *.log files. You need to be able to excecute the compiled binary file locally, which might be kind of tricky on some supercomputers (IDRIS/turing for example)
+This script calls individual unit-testing scripts, and tells you if everything seems to be okay. The output messages are dumped in *.log files. You need to be able to execute the compiled binary file locally, which might be kind of tricky on some supercomputers (IDRIS/turing for example)
 
 ## Running flusi and mhd
-Now that you know you properly installed FLUSI/MHD, you can run a simulation. In general, you need the excecutable binary file and a suitable parameter file. The latter contains run-time parameters, such as the resolution, the domain size or what geometry you want to set. Note the distinction between MHD and FSI is made by choosing the appropriate executable (./mhd or ./flusi)
+Now that you know you properly installed FLUSI/MHD, you can run a simulation. In general, you need the executable binary file and a suitable parameter file. The latter contains run-time parameters, such as the resolution, the domain size or what geometry you want to set. Note the distinction between MHD and FSI is made by choosing the appropriate executable (./mhd or ./flusi)
 FLUSI/MHD are MPI programs, normally run via commands like
 > mpirun -n 12 ./mhd params.ini  
 > mpirun -n 12 ./flusi PARAMS_insect.ini  
@@ -23,7 +23,7 @@ The parameters for the run are specified in the params file, examples of which a
 
 The code will produce three sorts of output:
 1. The messages printed on the screen about it's current state
-2. The fields data (e.g. the velocity vectors for all latice points) in *.h5 files. Please note the file naming convention is very important. These *.h5 files can be visualized with paraview (free open source software), see next section
+2. The fields data (e.g. the velocity vectors for all lattice points) in *.h5 files. Please note the file naming convention is very important. These *.h5 files can be visualized with paraview (free open source software), see next section
 3. Time series of some quantities (e.g. lift/drag force, kinetic energy, time step size...) are stored in *.t files, which are ordinary ascii text files
 
 ## Postprocess generated data
