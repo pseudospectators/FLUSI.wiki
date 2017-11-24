@@ -8,7 +8,7 @@ The first thing to do is to install the code and its dependencies. Please follow
 [https://github.com/pseudospectators/FLUSI/wiki/FLUSI-general-install-guide](https://github.com/pseudospectators/FLUSI/wiki/FLUSI-general-install-guide)
 
 ## Unit tests
-FLUSI/MHD offer unit tests, e.g a collection of predefined parameter files with known output values.  After installing and compiling the code, you can go into the test/ folder, unpack the necessary files (tar -xzf tests_data.tar.gz), and execute ./unittest.sh.
+FLUSI/MHD offer unit tests, e.g a collection of predefined parameter files with known output values.  After installing and compiling the code, you can go into the tests/ folder, unpack the necessary files (tar -xzf tests_data.tar.gz), and execute ./unittest.sh.
 This script calls individual unit-testing scripts, and tells you if everything seems to be okay. The output messages are dumped in *.log files. You need to be able to excecute the compiled binary file locally, which might be kind of tricky on some supercomputers (IDRIS/turing for example)
 
 ## Running flusi and mhd
