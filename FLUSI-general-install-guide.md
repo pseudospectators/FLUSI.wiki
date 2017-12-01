@@ -84,6 +84,10 @@ This is, of course, only an example (from the mesocentre). As for FFTW, you migh
     export HDF_ROOT=$HOME/src/hdf5-1.8.13
     echo "export HDF_ROOT=$HOME/src/hdf5-1.8.13" >> $HOME/.bashrc
 
+You may need to add the following string in your .bashrc 
+
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${HDF_ROOT}/lib
+
 
 # Install FLUSI
 First you'll need to get the newest version using git:  
