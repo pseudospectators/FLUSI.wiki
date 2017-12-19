@@ -102,6 +102,10 @@ To sum up, you have to have specified the following environment variables:
 
 This is valid of course only for this guide. If you use preinstalled HDF5 or FFTW, the variables are different.
 
+Since 'master' branck is beta, it is recommended to use the latest stable branch. As of December 2017, this is 'stable_2017':
+
+    git checkout stable_2017
+
 
 # Install LAPACK
 Since 17 jul 2014, compiling flusi requires the LAPACK library (it is used in the solid model). On desktop machines, it can easily be installed with your package management system. On the clusters, it is preinstalled.
