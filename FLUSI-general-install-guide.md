@@ -102,7 +102,7 @@ To sum up, you have to have specified the following environment variables:
 
 This is valid of course only for this guide. If you use preinstalled HDF5 or FFTW, the variables are different.
 
-Since 'master' branck is beta, it is recommended to use the latest stable branch. As of December 2017, this is 'stable_2017':
+Since 'master' branch is beta, it is recommended to use the latest stable branch. As of December 2017, this is 'stable_2017':
 
     git checkout stable_2017
 
