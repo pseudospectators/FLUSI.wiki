@@ -65,33 +65,23 @@ to use the ifort compiler. You should add this to the .bashrc.
 
         export FFT_ROOT="${HOME}/src/fftw-3.3.3"
 
-* **P3DFFT**: content of makeinc (in $P3DFFT_ROOT/build):
-
-        DFLAGS = -DFFTW -DESTIMATE -DSTRIDE1
-        CC = mpicc
-        FF = mpiifort
-        FFLAGS = -O3 
-        AR = ar
-        ARFLAGS = -v -r -u
-        LDFLAGS= -O3 -L${FFT_ROOT}/lib -lfftw3 -lm 
-        INCL = -I${FFT_ROOT}/include
-
-  don't forget the include path:
-
-        export P3DFFT_ROOT="${HOME}/src/p3dfft"
+* **P3DFFT**: 
 
 * **HDF5**: is preinstalled, so 
 
-        module load hdf5/mpi/1.8.9   
+        module load hdf5/mpi/1.8.14  
+        module load intel/2017.2
 
- then set the path   
+ Note you need the newer compiler to use the newer pre-installed HDF. Then set the path for HDF
 
-        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
+        export HDF_ROOT=/smplocal/pub/HDF5/1.8.14/par/  
 
  It is necessary to include the HDF lib directory in the
  LD_LIBRARY_PATH in order to avoid run-time errors for missing objects:
- 
-        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
+  
+        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HDF_ROOT/lib
+
+ please note you have to specify that in the jobfiles as well.
 
 * **FLUSI**: set compiler flags:
 
@@ -99,63 +89,148 @@ to use the ifort compiler. You should add this to the .bashrc.
 
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
        
-        export mpif90=ifort
+        # stuff for FLUSI
+        export mpif90=mpiifort
         export FC=mpiifort
         export FFT_ROOT="${HOME}/src/fftw-3.3.3"
-        export P3DFFT_ROOT="${HOME}/src/p3dfft"
-        module load hdf5/mpi/1.8.9   
-        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
+        module load hdf5/mpi/1.8.14
+        
+        # either these two...
+        export HDF_ROOT=/smplocal/pub/HDF5/1.8.14/par/
+        module load intel/2017.2
+        
+        # ...or this line
+        # export HDF_ROOT=/linkhome/rech/sch/rsch512/src/hdf5-1.8.15-patch1
+        
         export FFLAGS="-O3"
-        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
+        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HDF_ROOT/lib
+        export P3DFFT_ROOT=/linkhome/rech/sch/rsch512/src/p3dfft-pseudo/
+        module load lapack95/intel
+        export mpi_command="mpirun -n 4"
+
 
 ### Job-file
 a sample file for IBM's load leveler:
 
-    #!/bin/bash
-    # submit with: llsubmit timing.ll
-    # number of nodes:
-    # @ total_tasks = 32
-    # @ job_name = smc128.bc3.8
-    # @ job_type    = parallel
-    # @ output = $(job_name).$(jobid)
-    # @ error =  $(job_name).$(jobid)
-    # @ wall_clock_limit = 10:00:00
-    # @ queue
+        #!/bin/bash
+        #=========== directives ===========
+        # @ job_name = NAME
+        # @ output = $(job_name).$(jobid).$(step_name)
+        # @ error = $(output)
+          
+        #=========== Step 1 directives ===========
+        #======= Sequential preprocessing ========
+        # @ step_name = pre
+        # @ job_type = serial
+        # @ wall_clock_limit = 600
+        # @ class = archive
+        # @ queue
+          
+        #=========== Step 2 directives ===========
+        #============= Parallel step =============
+        # @ step_name = main
+        # @ dependency = (pre == 0)
+        #   (executed only if previous step completed without error)
+        # @ job_type = parallel
+        # @ total_tasks = 32
+        # @ wall_clock_limit = 10:00:00
+        # @ queue
+          
+        #=========== Step 3 directives ===========
+        #======= Sequential postprocessing =======
+        # @ step_name = post
+        # @ dependency = (main >= 0) && (pre == 0)
+        # @ job_type = serial
+        # @ class = archive
+        # @ wall_clock_limit = 1200
+        # @ queue
+          
+        
+        PARAMSFILE=part.ini
+        PROGFILE=flusi
+        dir_gaya=
+        files_input=($PARAMSFILE $PROGFILE particle.in)
+        backup=no
+        
+        case ${LOADL_STEP_NAME} in
+          
+          #============ Step 1 commands ============
+          #======= Sequential preprocessing ========
+          pre )
+            set -x
+        
+            if [ ! -f $PROGFILE ]; then
+                echo $LOADL_STEP_INITDIR/$PROGFILE "not found!"
+                exit
+            fi
+            if [ ! -f $PARAMSFILE ]; then
+                echo $LOADL_STEP_INITDIR/$PARAMSFILE "not found!"
+                exit
+            fi
+        
+        	# copy all input files to the work directory
+        	for file in "${files_input[@]}"
+	        do
+              cp $LOADL_STEP_INITDIR/$file $tmpdir  
+        	done
+        
+            # symbolic link to workdir
+        	rm -f workdir
+            ln -s $tmpdir workdir
+            echo "working dir: " $tmpdir
+            cd $TMPDIR
+        
+	# --------------------------------------------------------------------------------------------- 
+	# backup resuming goes here
+	if [ "$backup" == "yes" ]; then
+		if [ "$dir_gaya" == "" ]; then
+		  echo "no directory on gaya, trying to resume from startdir"
+		  cp $LOADL_STEP_INITDIR/*.t ./
+		  cp $LOADL_STEP_INITDIR/runtime* ./
+		else
+		  echo "fetchin input files from ergon..."
+		  mfget $dir_gaya/*.t
+		  mfget $dir_gaya/runti*
+		fi
+	fi
+	# ---------------------------------------------------------------------------------------------
 
-    PARAMSFILE=PARAMS_smc.ini
-    PROGFILE=mhd
-    echo "Starting job"
-    echo "Copying stuff to temp (working) directory:"
-    
-    if [ ! -f $PROGFILE ]; then
-        echo $PROGFILE "not found!"
-        exit
-    fi
-    if [ ! -f $PARAMSFILE ]; then
-        echo $PARAMSFILE "not found!"
-        exit
-    fi
+	echo "files in starting dir:"
+            ls -lh
+          ;;
+          
+          #============ Step 2 commands ============
+          #============= Parallel step =============
+          main )
+            set -x
+            cd $TMPDIR
+        	ls -l
+            poe ./$PROGFILE $PARAMSFILE
+          ;;
+          
+          #============ Step 3 commands ============
+          #======= Sequential postprocessing =======
+          post )
+            set -x
+            # remove link to workdir
+            rm workdir
+                
+            cd $tmpdir
+            echo "files in work dir"
+            ls -lh
 
-    echo "Copying files to run directory"
+	for file in *
+	do 
+		if [ "$dir_gaya" == "" ]; then
+			cp $file $LOADL_STEP_INITDIR/
+		else
+			mfput ${file} ${dir_gaya}/${file}
+		fi
+	done  
+          ;;
+          
+        esac
 
-    #cp $PARAMSFILE $TMPDIR
-    #cp $PROGFILE $TMPDIR
-    #cd $TMPDIR
-    #echo "files in temp dir:"
-    #ls
-
-    echo "Starting simulation"
-    mkdir -p fields
-    poe ./$PROGFILE $PARAMSFILE
-    echo "Finished simulation"
-    echo "Copying data back"
-    
-    #rm -rf fields
-    #mv $TMPDIR/fields .
-    
-    #rm -f *vt
-    #mv $TMPDIR/*vt .
-    echo "Finished job"
 
 # Mesocentre
 Mesocentre is located in Marseille (nord)
