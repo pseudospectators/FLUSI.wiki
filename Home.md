@@ -33,7 +33,24 @@ You can run flusi also in postprocessing mode, with a variety of tools available
 the first argument can be `-p` or `--postprocess`, or `-h` resp. `--help`. The `-h` mode shows some help about the selected module. Just running `./flusi -h` shows different options, then you can see details e.g. with `./flusi -h --vorticity`
 
 ## Viewing and understanding the output
-3D visualization is done by using [mpi2vis](https://github.com/pseudospectators/mpi2vis), which converts the metadata associated with the HDF output into a format which can be used by Paraview.  Output of the *.t files is done with either MatLab or the included Asymptote scripts, which are available in the postscripts branch.
+3D visualization is done by using [mpi2vis](https://github.com/pseudospectators/mpi2vis), which converts the metadata associated with the HDF output into a format which can be used by `Paraview`. Note that `HDF5` is a very generic file format and not specific to any application. It is hence so generic that one needs to explain to `Paraview` what is stored in the files. One needs to define a `*.xmf` file that desribes the data. This can be done using the `hdf2xml.sh` script in the [mpi2vis](https://github.com/pseudospectators/mpi2vis) repository. The `hdf2xml.sh` script calls a smal `FORTRAN` program which will generate the `*.xmf` file. This `FORTRAN` program needs to be compiled. The installation should work just as for `FLUSI`, so if you can compile `FLUSI`, you can probably hit `make` in the directory where you cloned `mpi2vis`.
+
+An more modern alternative is the `hdf2xmf.py` python-script from the [PYTHON-TOOLS](https://github.com/adaptive-cfd/python-tools) repository. You can simply download it and there is no need to compile it. Note you need to have `python3` installed, and you need to add the directory where `hdf2xmf.py` is to both `$PATH` and `$PYTHONPATH` in order to run the script anywhere on your machine. You will likely want to add that to your `.bashrc`.
+The `hdf2xmf.py` script requires the `h5py` module, which one can usually install using 
+
+     pip3 install --user h5py
+
+Once installed, you can go to your simulation directory (which contains `*.h5` files) and just hit:
+
+    hdf2xmf.sh
+
+or 
+
+    hdf2xmf.py
+
+and either one should generate and `*.xmf` file in the directory. Both tools have some options you can use to select only a couple of files etc. Use `hdf2xmf.py -h` to get a compelete help on what options are available. 
+
+Output of the *.t files is done with MATLAB or PYTHON, or any other plotting tools.
  
 ## Cluster Specific Tips & Tricks
 can be found here: 
