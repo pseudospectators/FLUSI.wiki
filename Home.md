@@ -42,7 +42,7 @@ The `hdf2xmf.py` script requires the `h5py` module, which one can usually instal
 
 Once installed, you can go to your simulation directory (which contains `*.h5` files) and just hit:
 
-    hdf2xmf.sh
+    hdf2xml.sh
 
 or 
 
