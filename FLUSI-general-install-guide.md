@@ -17,7 +17,8 @@ Note on many machines, FFTW is already installed, but you still have to worry ab
     mkdir src
     cd src
     wget http://www.fftw.org/fftw-3.3.3.tar.gz  
-    tar vxzf fftw-3.3.3.tar.gz  
+    tar vxzf fftw-3.3.3.tar.gz
+    cd fftw-3.3.3  
     ./configure --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi
     make clean
     make
