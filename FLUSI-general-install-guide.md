@@ -50,6 +50,10 @@ enter the directory and configure P3DFFT
     cd ${HOME}/src/p3dfft-2.6.1
     ./configure --prefix=$PWD --enable-gnu --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure --enable-stride1 LDFLAGS="-lm"
 
+Note: as of 2022, P3DFFT does not compile anymore (compiler complains about type mismatch). A workaround is to modify the configure line;
+
+    ./configure --prefix=$PWD --enable-gnu --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure --enable-stride1 LDFLAGS="-lm" FCFLAGS="-fallow-argument-mismatch"
+
 Other flags for configuring P3DFFT can be found here: https://github.com/sdsc/p3dfft/wiki/Install
 
     make clean
