@@ -2,7 +2,20 @@ Let us collect cluster specific tips and tricks here to make live easier for eve
 
 # IRENE
 
-FFTW: `./configure FC=mpif90 F77=mpif90 --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi`
+Updated: 30/jan/2025, TE
+
+FFTW: 
+
+`./configure FC=mpif90 F77=mpif90 --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi`
+
+`make -j12`
+
+
+P3DFFT:
+
+`./configure --prefix=$PWD --enable-intel --enable-fftw --with-fftw=${FFT_ROOT}  --enable-measure --enable-stride1 LDFLAGS="-lm" FC=mpif90 CC=mpicc`
+
+`make-j1 ; make install`
 
 # Turing
 
