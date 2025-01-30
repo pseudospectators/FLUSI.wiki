@@ -29,19 +29,17 @@ JOBFILE:
 #MSUB -A gen14152	# Project ID
 #MSUB -m scratch		# which dataspaces this job can use
 #MSUB -@ thomas.engels@univ-amu.fr:begin,end
-# ------
 
 set -x
 cd ${BRIDGE_MSUB_PWD}
-
 
 # command to run the code
 RUN="ccc_mprun"
 # parameter file
 INIFILE="PARAMS.ini"
 
-
-${RUN} ./flusi ${INIFILE}```
+${RUN} ./flusi ${INIFILE}
+```
 
 
 # Turing (no longer exists; 30/jan/2025)
