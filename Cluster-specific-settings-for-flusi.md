@@ -41,7 +41,7 @@ RUN="ccc_mprun"
 INIFILE="PARAMS.ini"
 
 
-${RUN} ./flusi ${INIFILE}``
+${RUN} ./flusi ${INIFILE}```
 
 
 # Turing (no longer exists; 30/jan/2025)
