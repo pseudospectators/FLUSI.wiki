@@ -1,6 +1,6 @@
 Let us collect cluster specific tips and tricks here to make live easier for eveybody
 
-# IRENE
+# IRENE (skylake)
 
 Updated: 30/jan/2025, TE
 
