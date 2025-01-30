@@ -17,7 +17,34 @@ P3DFFT:
 
 `make-j1 ; make install`
 
-# Turing
+JOBFILE:
+
+```#!/bin/bash
+#MSUB -r FLUSI 	# Request name
+#MSUB -n 96		# Number of tasks to use. On skylake, this would be 2x24 = 48 cores per node. 
+#MSUB -T 86400 		# Elapsed time limit in seconds
+#MSUB -o JOB.SKY.FLUSI.%I.out 	# Standard output. %I is the job id
+#MSUB -e JOB.SKY.FLUSI.%I.err	# Error output. %I is the job id
+#MSUB -q skylake	# partition: skylake
+#MSUB -A gen14152	# Project ID
+#MSUB -m scratch		# which dataspaces this job can use
+#MSUB -@ thomas.engels@univ-amu.fr:begin,end
+# ------
+
+set -x
+cd ${BRIDGE_MSUB_PWD}
+
+
+# command to run the code
+RUN="ccc_mprun"
+# parameter file
+INIFILE="PARAMS.ini"
+
+
+${RUN} ./flusi ${INIFILE}``
+
+
+# Turing (no longer exists; 30/jan/2025)
 
 * **FFTW**: preinstalled, load it:
 
