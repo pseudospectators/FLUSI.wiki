@@ -1,5 +1,9 @@
 Let us collect cluster specific tips and tricks here to make live easier for eveybody
 
+# IRENE
+
+FFTW: `./configure FC=mpif90 F77=mpif90 --prefix=$PWD --enable-sse2 --enable-openmp  --enable-mpi`
+
 # Turing
 
 * **FFTW**: preinstalled, load it:
